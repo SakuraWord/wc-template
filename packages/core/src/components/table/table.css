@@ -1,0 +1,30 @@
+:host { display: block; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--wc-table-bg, #fff);
+}
+.table th, .table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--wc-table-border, #f0f0f0);
+  text-align: left;
+}
+.table th {
+  background: var(--wc-table-header-bg, #fafafa);
+  font-weight: 500;
+  color: var(--wc-table-header-color, #333);
+}
+.table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.table tbody tr:hover {
+  background: var(--wc-table-row-hover, #f5faff);
+}
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--wc-table-empty-color, #999);
+}
