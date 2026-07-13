@@ -8,9 +8,14 @@
     "dev:vue3": "pnpm --filter @wc/vue3-demo dev",
     "dev:react": "pnpm --filter @wc/react-demo dev",
     "test": "pnpm -r run test",
-    "lint": "pnpm -r run lint"
+    "lint": "pnpm -r run lint",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.27.0",
     "typescript": "^5.4.5"
   }
 }
