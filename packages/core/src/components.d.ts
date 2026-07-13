@@ -6,7 +6,9 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonVariant } from "./components/button/button";
+import { TableColumn, TableRow } from "./components/table/types";
 export { ButtonSize, ButtonVariant } from "./components/button/button";
+export { TableColumn, TableRow } from "./components/table/types";
 export namespace Components {
     interface WcButton {
         /**
@@ -35,10 +37,67 @@ export namespace Components {
          */
         "variant": ButtonVariant;
     }
+    interface WcInput {
+        /**
+          * 禁用
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * 占位符
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * 只读
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * 类型
+          * @default 'text'
+         */
+        "type": 'text' | 'password' | 'number';
+        /**
+          * 当前值（用于 v-model）
+          * @default ''
+         */
+        "value": string;
+    }
+    interface WcTable {
+        /**
+          * 列配置
+          * @default []
+         */
+        "columns": TableColumn[];
+        /**
+          * 数据
+          * @default []
+         */
+        "data": TableRow[];
+        /**
+          * 空数据文案
+          * @default '暂无数据'
+         */
+        "emptyText": string;
+        /**
+          * 行 key 字段名
+          * @default 'id'
+         */
+        "rowKey": string;
+    }
 }
 export interface WcButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLWcButtonElement;
+}
+export interface WcInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLWcInputElement;
+}
+export interface WcTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLWcTableElement;
 }
 declare global {
     interface HTMLWcButtonElementEventMap {
@@ -58,8 +117,47 @@ declare global {
         prototype: HTMLWcButtonElement;
         new (): HTMLWcButtonElement;
     };
+    interface HTMLWcInputElementEventMap {
+        "wcInput": string;
+        "wcBlur": FocusEvent;
+        "wcEnter": string;
+    }
+    interface HTMLWcInputElement extends Components.WcInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLWcInputElementEventMap>(type: K, listener: (this: HTMLWcInputElement, ev: WcInputCustomEvent<HTMLWcInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLWcInputElementEventMap>(type: K, listener: (this: HTMLWcInputElement, ev: WcInputCustomEvent<HTMLWcInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLWcInputElement: {
+        prototype: HTMLWcInputElement;
+        new (): HTMLWcInputElement;
+    };
+    interface HTMLWcTableElementEventMap {
+        "wcRowClick": TableRow;
+        "wcCellClick": { row: TableRow; column: TableColumn };
+    }
+    interface HTMLWcTableElement extends Components.WcTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLWcTableElementEventMap>(type: K, listener: (this: HTMLWcTableElement, ev: WcTableCustomEvent<HTMLWcTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLWcTableElementEventMap>(type: K, listener: (this: HTMLWcTableElement, ev: WcTableCustomEvent<HTMLWcTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLWcTableElement: {
+        prototype: HTMLWcTableElement;
+        new (): HTMLWcTableElement;
+    };
     interface HTMLElementTagNameMap {
         "wc-button": HTMLWcButtonElement;
+        "wc-input": HTMLWcInputElement;
+        "wc-table": HTMLWcTableElement;
     }
 }
 declare namespace LocalJSX {
@@ -94,6 +192,75 @@ declare namespace LocalJSX {
          */
         "variant"?: ButtonVariant;
     }
+    interface WcInput {
+        /**
+          * 禁用
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * 失焦事件
+         */
+        "onWcBlur"?: (event: WcInputCustomEvent<FocusEvent>) => void;
+        /**
+          * 回车事件
+         */
+        "onWcEnter"?: (event: WcInputCustomEvent<string>) => void;
+        /**
+          * 值变化事件（v-model 监听）
+         */
+        "onWcInput"?: (event: WcInputCustomEvent<string>) => void;
+        /**
+          * 占位符
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * 只读
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * 类型
+          * @default 'text'
+         */
+        "type"?: 'text' | 'password' | 'number';
+        /**
+          * 当前值（用于 v-model）
+          * @default ''
+         */
+        "value"?: string;
+    }
+    interface WcTable {
+        /**
+          * 列配置
+          * @default []
+         */
+        "columns"?: TableColumn[];
+        /**
+          * 数据
+          * @default []
+         */
+        "data"?: TableRow[];
+        /**
+          * 空数据文案
+          * @default '暂无数据'
+         */
+        "emptyText"?: string;
+        /**
+          * 单元格点击事件
+         */
+        "onWcCellClick"?: (event: WcTableCustomEvent<{ row: TableRow; column: TableColumn }>) => void;
+        /**
+          * 行点击事件
+         */
+        "onWcRowClick"?: (event: WcTableCustomEvent<TableRow>) => void;
+        /**
+          * 行 key 字段名
+          * @default 'id'
+         */
+        "rowKey"?: string;
+    }
 
     interface WcButtonAttributes {
         "variant": ButtonVariant;
@@ -102,9 +269,22 @@ declare namespace LocalJSX {
         "loading": boolean;
         "type": 'button' | 'submit' | 'reset';
     }
+    interface WcInputAttributes {
+        "value": string;
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "type": 'text' | 'password' | 'number';
+    }
+    interface WcTableAttributes {
+        "rowKey": string;
+        "emptyText": string;
+    }
 
     interface IntrinsicElements {
         "wc-button": Omit<WcButton, keyof WcButtonAttributes> & { [K in keyof WcButton & keyof WcButtonAttributes]?: WcButton[K] } & { [K in keyof WcButton & keyof WcButtonAttributes as `attr:${K}`]?: WcButtonAttributes[K] } & { [K in keyof WcButton & keyof WcButtonAttributes as `prop:${K}`]?: WcButton[K] };
+        "wc-input": Omit<WcInput, keyof WcInputAttributes> & { [K in keyof WcInput & keyof WcInputAttributes]?: WcInput[K] } & { [K in keyof WcInput & keyof WcInputAttributes as `attr:${K}`]?: WcInputAttributes[K] } & { [K in keyof WcInput & keyof WcInputAttributes as `prop:${K}`]?: WcInput[K] };
+        "wc-table": Omit<WcTable, keyof WcTableAttributes> & { [K in keyof WcTable & keyof WcTableAttributes]?: WcTable[K] } & { [K in keyof WcTable & keyof WcTableAttributes as `attr:${K}`]?: WcTableAttributes[K] } & { [K in keyof WcTable & keyof WcTableAttributes as `prop:${K}`]?: WcTable[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -112,6 +292,8 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "wc-button": LocalJSX.IntrinsicElements["wc-button"] & JSXBase.HTMLAttributes<HTMLWcButtonElement>;
+            "wc-input": LocalJSX.IntrinsicElements["wc-input"] & JSXBase.HTMLAttributes<HTMLWcInputElement>;
+            "wc-table": LocalJSX.IntrinsicElements["wc-table"] & JSXBase.HTMLAttributes<HTMLWcTableElement>;
         }
     }
 }
