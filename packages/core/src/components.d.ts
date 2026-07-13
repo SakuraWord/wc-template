@@ -5,20 +5,113 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { ButtonSize, ButtonVariant } from "./components/button/button";
+export { ButtonSize, ButtonVariant } from "./components/button/button";
 export namespace Components {
+    interface WcButton {
+        /**
+          * 禁用
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * 加载中（自动禁用并显示 spinner）
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * 按钮尺寸
+          * @default 'medium'
+         */
+        "size": ButtonSize;
+        /**
+          * 原生 type
+          * @default 'button'
+         */
+        "type": 'button' | 'submit' | 'reset';
+        /**
+          * 按钮类型
+          * @default 'primary'
+         */
+        "variant": ButtonVariant;
+    }
+}
+export interface WcButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLWcButtonElement;
 }
 declare global {
+    interface HTMLWcButtonElementEventMap {
+        "wcClick": MouseEvent;
+    }
+    interface HTMLWcButtonElement extends Components.WcButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLWcButtonElementEventMap>(type: K, listener: (this: HTMLWcButtonElement, ev: WcButtonCustomEvent<HTMLWcButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLWcButtonElementEventMap>(type: K, listener: (this: HTMLWcButtonElement, ev: WcButtonCustomEvent<HTMLWcButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLWcButtonElement: {
+        prototype: HTMLWcButtonElement;
+        new (): HTMLWcButtonElement;
+    };
     interface HTMLElementTagNameMap {
+        "wc-button": HTMLWcButtonElement;
     }
 }
 declare namespace LocalJSX {
+    interface WcButton {
+        /**
+          * 禁用
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * 加载中（自动禁用并显示 spinner）
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * 点击事件
+         */
+        "onWcClick"?: (event: WcButtonCustomEvent<MouseEvent>) => void;
+        /**
+          * 按钮尺寸
+          * @default 'medium'
+         */
+        "size"?: ButtonSize;
+        /**
+          * 原生 type
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
+        /**
+          * 按钮类型
+          * @default 'primary'
+         */
+        "variant"?: ButtonVariant;
+    }
+
+    interface WcButtonAttributes {
+        "variant": ButtonVariant;
+        "size": ButtonSize;
+        "disabled": boolean;
+        "loading": boolean;
+        "type": 'button' | 'submit' | 'reset';
+    }
+
     interface IntrinsicElements {
+        "wc-button": Omit<WcButton, keyof WcButtonAttributes> & { [K in keyof WcButton & keyof WcButtonAttributes]?: WcButton[K] } & { [K in keyof WcButton & keyof WcButtonAttributes as `attr:${K}`]?: WcButtonAttributes[K] } & { [K in keyof WcButton & keyof WcButtonAttributes as `prop:${K}`]?: WcButton[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "wc-button": LocalJSX.IntrinsicElements["wc-button"] & JSXBase.HTMLAttributes<HTMLWcButtonElement>;
         }
     }
 }
