@@ -1,0 +1,23 @@
+{
+  "name": "@wc/core",
+  "version": "0.0.1",
+  "description": "Stencil core web components",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "collection:main": "dist/collection/collection-manifest.json",
+  "collection": "dist/collection/collection-manifest.json",
+  "files": ["dist/", "loader/"],
+  "scripts": {
+    "start": "stencil build --dev --watch --serve",
+    "build": "stencil build",
+    "test": "stencil test --spec",
+    "test:watch": "stencil test --spec --watch"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.43.0",
+    "@stencil/vue-output-target": "^0.13.1",
+    "@stencil/react-output-target": "^0.7.1",
+    "typescript": "^5.4.5"
+  }
+}
