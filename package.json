@@ -1,0 +1,16 @@
+{
+  "name": "web-components",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev:core": "pnpm --filter @wc/core start",
+    "build": "pnpm -r --filter=./packages/* run build",
+    "dev:vue3": "pnpm --filter @wc/vue3-demo dev",
+    "dev:react": "pnpm --filter @wc/react-demo dev",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
