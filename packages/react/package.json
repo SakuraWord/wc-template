@@ -1,0 +1,24 @@
+{
+  "name": "@wc/react",
+  "version": "0.0.1",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist/"],
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "echo 'react wrapper: skipped'"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "dependencies": {
+    "@wc/core": "workspace:*",
+    "@stencil/react-output-target": "^0.7.1"
+  },
+  "devDependencies": {
+    "react": "^18.2.0",
+    "@types/react": "^18.2.0",
+    "typescript": "^5.4.5"
+  }
+}

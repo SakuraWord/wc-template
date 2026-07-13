@@ -1,5 +1,6 @@
 import { Config } from '@stencil/core';
 import { vueOutputTarget } from '@stencil/vue-output-target';
+import { reactOutputTarget } from '@stencil/react-output-target';
 
 export const config: Config = {
   namespace: 'wcc',
@@ -13,6 +14,7 @@ export const config: Config = {
       type: 'dist-custom-elements',
       customElementsExportBehavior: 'auto-define-custom-elements',
       dir: 'dist/components',
+      externalRuntime: false,
     },
     {
       type: 'www',
@@ -29,6 +31,10 @@ export const config: Config = {
           targetAttr: 'value',
         },
       ],
+    }),
+    reactOutputTarget({
+      outDir: '../react/src/components',
+      stencilPackageName: '@wc/core',
     }),
   ],
 };
