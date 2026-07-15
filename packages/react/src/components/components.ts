@@ -47,7 +47,8 @@ export const WcInput: StencilReactComponent<WcInputElement, WcInputEvents> = /*@
 
 type WcTableEvents = {
     onWcRowClick: EventName<WcTableCustomEvent<TableRow>>,
-    onWcCellClick: EventName<WcTableCustomEvent<{ row: TableRow; column: TableColumn }>>
+    onWcCellClick: EventName<WcTableCustomEvent<{ row: TableRow; column: TableColumn }>>,
+    onWcColumnToggle: EventName<CustomEvent<{ field: string; hidden: boolean }>>
 };
 
 export const WcTable: StencilReactComponent<WcTableElement, WcTableEvents> = /*@__PURE__*/ createComponent<WcTableElement, WcTableEvents>({
@@ -57,7 +58,8 @@ export const WcTable: StencilReactComponent<WcTableElement, WcTableEvents> = /*@
     react: React,
     events: {
         onWcRowClick: 'wcRowClick',
-        onWcCellClick: 'wcCellClick'
+        onWcCellClick: 'wcCellClick',
+        onWcColumnToggle: 'wcColumnToggle'
     } as WcTableEvents,
     defineCustomElement: defineWcTable
 });

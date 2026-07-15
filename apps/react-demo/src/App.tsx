@@ -9,14 +9,19 @@ interface UserRow {
   email: string;
 }
 
-const columns: TableColumn[] = [
-  { field: 'id', title: 'ID', width: 60 },
-  { field: 'name', title: '姓名' },
-  { field: 'age', title: '年龄', width: 80 },
-  { field: 'email', title: '邮箱' },
-];
-
 export default function App() {
+  const [columns, setColumns] = useState<TableColumn[]>([
+    { field: 'id', title: 'ID', width: 60 },
+    { field: 'name', title: '姓名' },
+    { field: 'age', title: '年龄', width: 80 },
+    { field: 'email', title: '邮箱' },
+  ]);
+
+  function onColumnToggle(e: CustomEvent<{ field: string; hidden: boolean }>) {
+    const { field, hidden } = e.detail;
+    setColumns((prev) => prev.map((c) => (c.field === field ? { ...c, hidden } : c)));
+  }
+
   const [data, setData] = useState<UserRow[]>([
     { id: 1, name: '张三', age: 28, email: 'zhangsan@example.com' },
     { id: 2, name: '李四', age: 34, email: 'lisi@example.com' },
@@ -83,6 +88,7 @@ export default function App() {
         data={filteredData}
         rowKey="id"
         onWcRowClick={onRowClick}
+        onWcColumnToggle={onColumnToggle}
       />
 
       <h2>{editing ? '编辑' : '新增'}用户</h2>

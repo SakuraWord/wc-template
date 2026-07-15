@@ -7,6 +7,8 @@ export interface TableColumn {
   width?: number | string;
   /** 自定义渲染（返回字符串） */
   render?: (row: any, index: number) => string;
+  /** 是否隐藏该列 */
+  hidden?: boolean;
 }
 
 export interface TableRow {

@@ -43,6 +43,48 @@ describe('wc-table', () => {
     expect(emitSpy).toHaveBeenCalledWith(rows[0]);
   });
 
+  it('skips rendering hidden columns', async () => {
+    const page = await newSpecPage({
+      components: [WcTable],
+      html: `<wc-table></wc-table>`,
+    });
+    page.root!.columns = [
+      { field: 'name', title: '姓名' },
+      { field: 'age', title: '年龄', hidden: true },
+      { field: 'email', title: '邮箱' },
+    ];
+    page.root!.data = rows;
+    await page.waitForChanges();
+    const ths = page.root!.shadowRoot!.querySelectorAll('th');
+    expect(ths.length).toBe(2);
+    expect(ths[0].textContent).toBe('姓名');
+    expect(ths[1].textContent).toBe('邮箱');
+  });
+
+  it('emits wcColumnToggle when column visibility changes', async () => {
+    const page = await newSpecPage({
+      components: [WcTable],
+      html: `<wc-table></wc-table>`,
+    });
+    page.root!.columns = columns;
+    page.root!.data = rows;
+    await page.waitForChanges();
+    const inst = page.rootInstance as WcTable;
+    const emitSpy = jest.spyOn(inst.wcColumnToggle, 'emit');
+
+    // 点击齿轮按钮打开列配置面板
+    const btn = page.root!.shadowRoot!.querySelector('.col-config-btn') as HTMLButtonElement;
+    btn.click();
+    await page.waitForChanges();
+
+    const checkbox = page.root!.shadowRoot!.querySelector('.col-config-item input[type="checkbox"]') as HTMLInputElement;
+    checkbox.checked = !checkbox.checked;
+    checkbox.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    await page.waitForChanges();
+
+    expect(emitSpy).toHaveBeenCalled();
+  });
+
   it('shows empty text when no data', async () => {
     const page = await newSpecPage({
       components: [WcTable],

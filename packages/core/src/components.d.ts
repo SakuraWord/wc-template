@@ -139,6 +139,7 @@ declare global {
     interface HTMLWcTableElementEventMap {
         "wcRowClick": TableRow;
         "wcCellClick": { row: TableRow; column: TableColumn };
+        "wcColumnToggle": { field: string; hidden: boolean };
     }
     interface HTMLWcTableElement extends Components.WcTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLWcTableElementEventMap>(type: K, listener: (this: HTMLWcTableElement, ev: WcTableCustomEvent<HTMLWcTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -251,6 +252,10 @@ declare namespace LocalJSX {
           * 单元格点击事件
          */
         "onWcCellClick"?: (event: WcTableCustomEvent<{ row: TableRow; column: TableColumn }>) => void;
+        /**
+          * 列可见性切换事件
+         */
+        "onWcColumnToggle"?: (event: WcTableCustomEvent<{ field: string; hidden: boolean }>) => void;
         /**
           * 行点击事件
          */

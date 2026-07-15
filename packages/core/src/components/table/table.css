@@ -1,5 +1,80 @@
 :host { display: block; }
 
+.table-wrapper {
+  position: relative;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+/* 列配置 */
+.col-config-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.col-config-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--wc-table-border, #f0f0f0);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.col-config-btn:hover {
+  border-color: #1677ff;
+  color: #1677ff;
+}
+
+.col-config-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  min-width: 140px;
+  background: #fff;
+  border: 1px solid var(--wc-table-border, #f0f0f0);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 6px 0;
+  z-index: 10;
+}
+
+.col-config-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #333;
+  user-select: none;
+}
+
+.col-config-item:hover {
+  background: var(--wc-table-row-hover, #f5faff);
+}
+
+.col-config-item input[type="checkbox"] {
+  accent-color: #1677ff;
+}
+
+.col-config-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

@@ -44,10 +44,12 @@ export const WcTable: StencilVueComponent<JSX.WcTable> = /*@__PURE__*/ defineCon
   'rowKey',
   'emptyText',
   'wcRowClick',
-  'wcCellClick'
+  'wcCellClick',
+  'wcColumnToggle'
 ], [
   'wcRowClick',
-  'wcCellClick'
+  'wcCellClick',
+  'wcColumnToggle'
 ]);
 
 

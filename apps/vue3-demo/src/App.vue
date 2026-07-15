@@ -12,6 +12,7 @@
       :data="filteredData"
       row-key="id"
       @wc-row-click="onRowClick"
+      @wc-column-toggle="onColumnToggle"
     />
 
     <h2>{{ editing ? '编辑' : '新增' }}用户</h2>
@@ -48,12 +49,18 @@ interface UserRow {
   email: string;
 }
 
-const columns: TableColumn[] = [
+const columns = ref<TableColumn[]>([
   { field: 'id', title: 'ID', width: 60 },
   { field: 'name', title: '姓名' },
   { field: 'age', title: '年龄', width: 80 },
   { field: 'email', title: '邮箱' },
-];
+]);
+
+function onColumnToggle(e: CustomEvent<{ field: string; hidden: boolean }>) {
+  const { field, hidden } = e.detail;
+  const col = columns.value.find(c => c.field === field);
+  if (col) col.hidden = hidden;
+}
 
 let nextId = 3;
 const data = ref<UserRow[]>([
